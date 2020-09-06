@@ -14,3 +14,5 @@ This is a framework or set of components which make it easy to define animated p
  3. Rename folder to LEDController
  4. Restart Arduino IDE
 
+## Getting Started
+The best way to get started and learn how to use the library is to check out the [tutorial](https://github.com/Finndersen/LEDController/wiki/Tutorial).
