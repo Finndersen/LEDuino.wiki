@@ -1,4 +1,3 @@
-## Tutorial
 The best way to explain how to use the library is probably with a simple example, in this case a rectangular infinity mirror or picture frame with an LED strip running along each edge. 
 
 ![Example LED strip diagram](https://i.imgur.com/1QFJoiz.png)
