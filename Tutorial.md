@@ -6,17 +6,34 @@ It consists of a single LED strip (44 LEDs total), divided into 4 segments (of l
 You might want to define a collection of animation patterns which are each mapped and repeated to each LED segment for a nice consistent, symmetric effect, instead of just a single pattern applied to the entire strip. That's what this library helps you do.
 
 ### 1. Define Segments
-The first step is to define each segment (corresponding to each edge of the rectangle) in terms of their position on the LED strip. This is done by creating instances of `StripSegment` and specifying the segment start position, length and total number of LEDs (see [StripSegment reference](https://github.com/Finndersen/LEDController/wiki/Reference#strip-segments) for more details). The segments are numbered 1 to 4, starting with the vertical one on the right and going counter-clockwise. 
+The first step is to define each segment (corresponding to each edge of the rectangle) in terms of their position on the LED strip. This is done by creating instances of `StripSegment` and specifying the segment start position, number of LEDS in the segment and total number of LEDs on the strip (see [StripSegment reference](https://github.com/Finndersen/LEDController/wiki/Reference#strip-segments) for more details). The segments are numbered 1 to 4, starting with the vertical one on the right and going counter-clockwise. 
+```
+#include <FastLED.h>
+#include <LEDController.h>
+    
+#define VERTICAL_SEGMENT_LEN 8      // Number of LEDS on vertical segments
+#define HORIZONTAL_SEGMENT_LEN 14   // Number of LEDS on horizontal segments
+#define TOTAL_LEDS VERTICAL_SEGMENT_LEN*2 + HORIZONTAL_SEGMENT_LEN*2
+    
+StripSegment segment_1(0, VERTICAL_SEGMENT_LEN, TOTAL_LEDS);
+StripSegment segment_2(VERTICAL_SEGMENT_LEN, HORIZONTAL_SEGMENT_LEN, TOTAL_LEDS);
+StripSegment segment_3(VERTICAL_SEGMENT_LEN + HORIZONTAL_SEGMENT_LEN, VERTICAL_SEGMENT_LEN, TOTAL_LEDS);
+StripSegment segment_4(2*VERTICAL_SEGMENT_LEN + HORIZONTAL_SEGMENT_LEN, HORIZONTAL_SEGMENT_LEN, TOTAL_LEDS);
+```
 
-    #include <FastLED.h>
-    #include <LEDController.h>
-    
-    #define VERTICAL_SEGMENT_LEN 8      // Number of LEDS on vertical segments
-    #define HORIZONTAL_SEGMENT_LEN 14   // Number of LEDS on horizontal segments
-    #define TOTAL_LEDS VERTICAL_SEGMENT_LEN*2 + HORIZONTAL_SEGMENT_LEN*2
-    
-    StripSegment segment_1(0, VERTICAL_SEGMENT_LEN, TOTAL_LEDS);
-    StripSegment segment_2(VERTICAL_SEGMENT_LEN, HORIZONTAL_SEGMENT_LEN, TOTAL_LEDS);
-    StripSegment segment_3(VERTICAL_SEGMENT_LEN + HORIZONTAL_SEGMENT_LEN, VERTICAL_SEGMENT_LEN, TOTAL_LEDS);
-    StripSegment segment_4(2*VERTICAL_SEGMENT_LEN + HORIZONTAL_SEGMENT_LEN, HORIZONTAL_SEGMENT_LEN, TOTAL_LEDS);
+### 2. Define Pattern(s)
+Next we need some patterns to apply to the LED segments. Patterns define animation logic which updates every frame, and need to be able to return the RGB value for a given position along the pattern axis (or a given point in 3D space for `SpatialPatterns`). A simple example of a `LinearPattern` would be a pulse of light moving along a linear axis. The pattern would need to keep track of the position of the pulse and update it with each new frame. It would also need to be able to determine the RGB value for each position along the axis, perhaps based on how far away the position is from the pulse's position. 
+Each pattern instance needs to be initialized with a 'resolution', which for a `LinearPattern` is the number of distinct positions along the linear axis. This value does not need to be the same as the number of LEDS on each `StripSegment`, but think of it as 'virtual pixels' which will then be mapped to the actual strip segment LEDs using interpolation. Having the pattern resolution several times higher than the number of LEDS on a strip segment allows for smooth animations.
+See [Pattern reference](https://github.com/Finndersen/LEDController/wiki/Reference#patterns) for more details on how patterns work and how to create your own. There is also a bunch of pre-made patterns included, some of which will be used here:
+* `MovingPulse `- Colourful pulse with bright head and tapering tail, which moves along the pattern axis. Initialise with pulse width, speed and colour palette
+* `RandomRainbows` - Moving rainbow patterns using sine wave function, with randomly changing width, speed and colour.
+* `Twinkle `- Pleasant golden twinkling lights fading in and out. Adapted from [Mark Kriegsman's example] (https://gist.github.com/kriegsman/756ea6dcae8e30845b5a) Initialise with colour palette and twinkle speed.
+
+```
+#define PATTERN_RESOLUTION HORIZONTAL_SEGMENT_LEN*6
+
+MovingPulse<PATTERN_RESOLUTION> pulse_pattern(PATTERN_RESOLUTION/4, 2, RainbowColors_p);
+RandomRainbows<PATTERN_RESOLUTION> random_rainbows;
+Twinkle<PATTERN_RESOLUTION> twinkle_pattern(5, FairyLight_p);
+```
 
