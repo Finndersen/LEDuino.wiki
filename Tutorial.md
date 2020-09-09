@@ -23,8 +23,8 @@ StripSegment segment_4(2*VERTICAL_SEGMENT_LEN + HORIZONTAL_SEGMENT_LEN, HORIZONT
 
 ### 2. Define Pattern(s)
 Next we need some patterns to apply to the LED segments. Patterns define animation logic which updates every frame, and need to be able to return the RGB value for a given position along the pattern axis (or a given point in 3D space for `SpatialPatterns`). A simple example of a `LinearPattern` would be a pulse of light moving along a linear axis. The pattern would need to keep track of the position of the pulse and update it with each new frame. It would also need to be able to determine the RGB value for each position along the axis, perhaps based on how far away the position is from the pulse's position. 
-Each pattern instance needs to be initialized with a 'resolution', which for a `LinearPattern` is the number of distinct positions along the linear axis. This value does not need to be the same as the number of LEDS on each `StripSegment`, but think of it as 'virtual pixels' which will then be mapped to the actual strip segment LEDs using interpolation. Having the pattern resolution several times higher than the number of LEDS on a strip segment allows for smooth animations.
-See [Pattern reference](https://github.com/Finndersen/LEDController/wiki/Reference#patterns) for more details on how patterns work and how to create your own. There is also a bunch of pre-made patterns included, some of which will be used here:
+
+Each pattern instance needs to be initialized with a 'resolution', which for a `LinearPattern` is the number of distinct positions along the linear axis. This value does not need to be the same as the number of LEDS on each `StripSegment`, but think of it as 'virtual pixels' which will then be mapped to the actual strip segment LEDs using interpolation. Having the pattern resolution several times higher than the number of LEDS on a strip segment allows for smooth animations.See [Pattern reference](https://github.com/Finndersen/LEDController/wiki/Reference#patterns) for more details on how patterns work and how to create your own. There is also a bunch of pre-made patterns included, some of which will be used here:
 * `MovingPulse `- Colourful pulse with bright head and tapering tail, which moves along the pattern axis. Initialise with pulse width, speed and colour palette
 * `RandomRainbows` - Moving rainbow patterns using sine wave function, with randomly changing width, speed and colour.
 * `Twinkle `- Pleasant golden twinkling lights fading in and out. Adapted from [Mark Kriegsman's example] (https://gist.github.com/kriegsman/756ea6dcae8e30845b5a) Initialise with colour palette and twinkle speed.
@@ -35,5 +35,72 @@ See [Pattern reference](https://github.com/Finndersen/LEDController/wiki/Referen
 MovingPulse<PATTERN_RESOLUTION> pulse_pattern(PATTERN_RESOLUTION/4, 2, RainbowColors_p);
 RandomRainbows<PATTERN_RESOLUTION> random_rainbows;
 Twinkle<PATTERN_RESOLUTION> twinkle_pattern(5, FairyLight_p);
+```
+
+### 3. Define Pattern Mappings
+The next step is to define mappings of the `Patterns `to the collection of `StripSegments`. For linear patterns this is done using `LinearPatternMapping`, providing the following parameters:
+* Pattern instance
+* Array of `StripSegments` to map pattern to
+* Length of `StripSegment` array
+* Frame delay for pattern (number of ms between frames)
+* Name for pattern configuration (optional)
+* Duration of pattern configuration (in seconds, defaults to 10)
+The pattern mapping will handle interpolation of the pattern from its 'virtual pixel' resolution to the actual number of LEDS in each strip segment.
+
+```
+// Define array of StripSegments
+#define NUM_SEGMENTS 4
+StripSegment all_segments[NUM_SEGMENTS] = {segment_1, segment_2, segment_3, segment_4};
+
+// Define PatternMappings
+LinearPatternMapping pulse_pattern_mapping(pulse_pattern, all_segments,  NUM_SEGMENTS, 15, "Moving Pulses");
+LinearPatternMapping twinkle_pattern_mapping(twinkle_pattern, all_segments, NUM_SEGMENTS, 20, "Twinkle");
+LinearPatternMapping rainbow_pattern_mapping(random_rainbows, all_segments, NUM_SEGMENTS, 20, "Random Rainbows");
+```
+
+### 4. Register Pattern Mappings with Controller
+Finally, the `PatternController ` handles switching between and execution of the defined `PatternMappings`, and updating the state of the LED strip. It must be initialised with:
+* CRGB array representing state of full LED strip (used by FastLED)
+* Total number of LEDs in strip
+* Array of pattern mapping pointers
+* Number of pattern mappings
+* Whether or not to randomise pattern order (optional boolean)
+
+```
+// Define array containing state of full LED strip
+CRGB leds[TOTAL_LEDS];
+
+// Define array of pattern mapping pointers
+NUM_MAPPINGS 3
+BasePatternMapping* mappings[NUM_MAPPINGS] = {
+   &pulse_pattern_mapping,
+   &twinkle_pattern_mapping,
+   &rainbow_pattern_mapping
+};
+
+// Define controller
+PatternController controller(leds, TOTAL_LEDS, mappings, NUM_MAPPINGS, true);
+```
+
+### 5. Initialise and Execute the Controller
+Now you just need to initialise FastLED and the `PatternController `in `setup()`, and run it within `loop()`.
+
+```
+#define LED_DATA_PIN 5
+
+void setup() {
+  // Configure FastLED max power usage (optional)
+  FastLED.setMaxPowerInVoltsAndMilliamps(5, 5000);
+  // Register LED array with FastLED
+  FastLED.addLeds<NEOPIXEL, LED_DATA_PIN>(leds, NUM_LEDS).setCorrection(TypicalLEDStrip);
+  // Initialise controller
+  controller.initialise();
+}
+
+void loop() {
+   // Run controller (animates pattern and updates LED state)
+   controller.loop();
+   // Any other project activity (read inputs, etc)
+}
 ```
 
