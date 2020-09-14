@@ -104,3 +104,6 @@ void loop() {
 }
 ```
 
+That's it! This tutorial covers the basics, but there are more cool features to explore like Spatial Patterns and Multiple Pattern Mappings. 
+Check out the [Reference](https://github.com/Finndersen/LEDController/wiki/Reference) page and other [Examples](https://github.com/Finndersen/LEDController/wiki/Examples) for more details.
+
