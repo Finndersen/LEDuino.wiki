@@ -16,3 +16,5 @@ This is a framework or set of components which make it easy to define animated p
 
 ## Getting Started
 The best way to get started and learn how to use the library is to check out the [tutorial](https://github.com/Finndersen/LEDController/wiki/Tutorial).
+
+Then take a look at the [Reference](https://github.com/Finndersen/LEDController/wiki/Reference) for more in-depth details, and check out some [Examples](https://github.com/Finndersen/LEDController/wiki/Examples) to see how it might work for your project.
