@@ -71,7 +71,7 @@ Finally, the `PatternController ` handles switching between and execution of the
 CRGB leds[TOTAL_LEDS];
 
 // Define array of pattern mapping pointers
-NUM_MAPPINGS 3
+#define NUM_MAPPINGS 3
 BasePatternMapping* mappings[NUM_MAPPINGS] = {
    &pulse_pattern_mapping,
    &twinkle_pattern_mapping,
@@ -104,6 +104,10 @@ void loop() {
 }
 ```
 
-That's it! This tutorial covers the basics, but there are more cool features to explore like Spatial Patterns and Multiple Pattern Mappings. 
+That's it! Here's a video of this simple example applied to my Infinity Cube (Segment lengths were adjusted to LED length of cube edges):
+
+[![Infinity Cube Tutorial Demonstration](https://img.youtube.com/vi/GYYlkH3seyU/0.jpg)](https://www.youtube.com/watch?v=GYYlkH3seyU "Infinity Cube Tutorial Demonstration")
+
+This tutorial covers the basics, but there are more cool features to explore like Spatial Patterns and Multiple Pattern Mappings. 
 Check out the [Reference](https://github.com/Finndersen/LEDController/wiki/Reference) page for more in-depth details and also some more [Examples](https://github.com/Finndersen/LEDController/wiki/Examples).
 
