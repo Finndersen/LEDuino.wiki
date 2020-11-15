@@ -106,6 +106,8 @@ void loop() {
 
 That's it! Here's a video of this simple example applied to my Infinity Cube (Segment lengths were adjusted to LED length of cube edges):
 
+<a href="https://www.youtube.com/watch?v=GYYlkH3seyU" title="Infinity Cube Tutorial Demonstration" rel="nofollow" target="_blank"><img src="https://i.imgur.com/Kn6m9pp.gif" alt="Infinity Cube Tutorial Demonstration" data-canonical-src="https://i.imgur.com/Kn6m9pp.gif"></a>
+
 [![Infinity Cube Tutorial Demonstration](https://img.youtube.com/vi/GYYlkH3seyU/0.jpg)](https://www.youtube.com/watch?v=GYYlkH3seyU "Infinity Cube Tutorial Demonstration")
 [![Infinity Cube Tutorial Demonstration](https://i.imgur.com/Kn6m9pp.gif)](https://www.youtube.com/watch?v=GYYlkH3seyU "Infinity Cube Tutorial Demonstration")
 ![Infinity Cube Tutorial Demonstration](https://i.imgur.com/Kn6m9pp.gif)
