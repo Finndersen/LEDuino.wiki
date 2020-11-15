@@ -9,7 +9,7 @@ You might want to define a collection of animation patterns which are each mappe
 The first step is to define each segment (corresponding to each edge of the rectangle) in terms of their position on the LED strip. This is done by creating instances of `StripSegment` and specifying the segment start position, number of LEDS in the segment and total number of LEDs on the strip (see [StripSegment reference](https://github.com/Finndersen/LEDController/wiki/Reference#strip-segments) for more details). The segments are numbered 1 to 4, starting with the vertical one on the right and going counter-clockwise. 
 ```
 #include <FastLED.h>
-#include <LEDController.h>
+#include <LEDPatternMapper.h>
     
 #define VERTICAL_SEGMENT_LEN 8      // Number of LEDS on vertical segments
 #define HORIZONTAL_SEGMENT_LEN 14   // Number of LEDS on horizontal segments
@@ -59,12 +59,12 @@ LinearPatternMapping rainbow_pattern_mapping(random_rainbows, all_segments, NUM_
 ```
 
 ### 4. Register Pattern Mappings with Controller
-Finally, the `PatternController ` handles switching between and execution of the defined `PatternMappings`, and updating the state of the LED strip. It must be initialised with:
+Finally, the `PatternController` ties everything together by handling execution and cycling through the defined `PatternMappings`, and updating the state of the LED strip. It must be initialised with:
 * CRGB array representing state of full LED strip (used by FastLED)
 * Total number of LEDs in strip
 * Array of pattern mapping pointers
 * Number of pattern mappings
-* Whether or not to randomise pattern order (optional boolean)
+* Whether or not to randomise pattern order (optional boolean, default true)
 
 ```
 // Define array containing state of full LED strip
@@ -103,6 +103,8 @@ void loop() {
    // Any other project activity (read inputs, etc)
 }
 ```
+
+The controller will only process a new pattern frame and update LED state every frame_delay of the current pattern mapping. The rest of the project loop() function should be kept as short-running as possible.
 
 That's it! Here's a video of this simple example applied to my Infinity Cube (Segment lengths were adjusted to LED length of cube edges):
 
