@@ -12,11 +12,11 @@ For this same 20-length segment, for a pattern with `resolution` of 60, the inte
  The interpolation process can also handle `resolution` values that are not integer multiples of strip segment lengths. There is a tradeoff between animation smoothness obtained from higher `resolution` values, and increased CPU and memory utilization. For 'discrete' style patterns or those that do not involve movement, you may want to keep `resolution` to a minimum (equal to the length of largest `StripSegment` in use).
 
 # Spatial Pattern Mapping
-Spatial Pattern Mappings follow a similar analogy as Linear Patterns, in that there is a 'virtual' 3D space in which a `SpatialPattern` is defined, and a different 'real' 3D coordinate system in which the physical project exists.
+Spatial Pattern Mappings follow a similar analogy as Linear Patterns, in that there is a 'virtual' 3D space in which a `SpatialPattern` is defined, and a different 'real' 3D coordinate system in which the physical project's LED strip segments exists.
 
 
 ## Project Coordinate System
-If you want to use SpatialPatterns, it's up to you to define a coordinate system (origin position and scale) for your project. Say we wanted to add one to the LED arrangement from the tutorial, putting the origin in the middle and coming up with some appropriate scale so that ends of strip segments will have integer coordinates (just for convenience).
+If you want to use SpatialPatterns, it's up to you to define a coordinate system (origin position and scale) for your project. Say we wanted to add one to the LED arrangement from the tutorial, by putting the origin in the middle and coming up with some appropriate scale so that ends of strip segments will have integer coordinates (just for convenience).
 
 ![](https://i.imgur.com/Ve64Nai.png)
 
