@@ -26,6 +26,18 @@ Note this project is 2-dimensional so only X and Y coordinates need to be consid
 * Segment 3 (LEDs 22-29) goes from [-10, 5] to [-10, -5]
 * Segment 4 (LEDs 30-43) goes from [-8, -7] to [8, -7]
 
+Using `StripSegments` defined in the tutorial, the `SpatialStripSegments` would be defined like:
 
+```
+SpatialStripSegment spatial_segment1(segment_1, Point(10, -5), Point(10, 5));
+SpatialStripSegment spatial_segment2(segment_2, Point(8, 7), Point(-8, 7));
+SpatialStripSegment spatial_segment3(segment_3, Point(-10, 5), Point(-10, -5));
+SpatialStripSegment spatial_segment4(segment_4, Point(-8, -7), Point(8, -7));
+```
 
+## Mapping and Scaling
+
+As described in [Reference](https://github.com/Finndersen/LEDController/wiki/Reference), `SpatialPattern` has a `resolution` parameter which specifies the scale of the 3D cube the pattern operates in (defaults to 100 which means a 200x200x200 cube centered around the origin). The `SpatialPatternMapping` handles the mapping of this pattern space to the project coordinate system defined above. This is done using two parameters:
+- offset: Translation vector to move a project coordinate before scaling. If not specified, is automatically calculated to move the project coordinate system to be centered around the origin
+- scale_factors: Scaling vector to apply to a project coordinate after scaling, to map to a corresponding point in pattern space. If not specified, is automatically calculated to scale the project bounds to match the pattern bounds.
 
