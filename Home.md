@@ -10,7 +10,7 @@ This is a framework or set of components which make it easy to define animated p
 ## Demonstration
 The below video demonstrates the same simple moving, colour changing pulse pattern being mapped in 3 different ways to my Infinity Cube project. 
 
-[![InfinityCubePulseMapping](https://img.youtube.com/vi/DZlHctGWVvo/0.jpg)](https://www.youtube.com/watch?v=DZlHctGWVvo "InfinityCubePulseMapping")
+[![InfinityCubePulseMapping](https://i.imgur.com/is2atVj.gif)](https://www.youtube.com/watch?v=DZlHctGWVvo "InfinityCubePulseMapping")
 
 1. Linear mapped to each axis in positive direction (same pattern repeated on all edges, all pulses originate in same corner and move outwards then terminate at the end)
 2. Same as #1 but one axis is reversed (looks like pulses are moving continuously and split or merge at corners).
