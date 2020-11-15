@@ -1,5 +1,12 @@
-# LED Pattern Controller
-This is a framework or set of components which make it easy to define animated patterns and map them to segments of an LED strip controlled by an Arduino. It helps with developing more complex LED projects (infinity mirrors etc) that involve multiple changing patterns and arrangements of LED strips. It supports both 1-dimensional patterns (defined in terms of distance along a single axis) as well as 3D spatial patterns (defined in terms of 3D coordinate), and handles scaling and interpolation. 
+# LED Pattern Mapper
+This is a framework or set of components which make it easy to define animated patterns and map them to segments of an LED strip controlled by an Arduino. It helps with developing more complex LED projects (infinity mirrors etc) that involve multiple changing patterns and arrangements of LED strips. It supports both 1-dimensional patterns (defined in terms of distance along a single axis) as well as 3D spatial patterns (defined in terms of 3D coordinates), and handles scaling and interpolation. It makes it easy to:
+- Define linear or 3D animation patterns which can be initialised with parameter values to adjust behaviour
+- Map a single linear pattern to multiple different segments of an LED strip
+- Scale and interpolate a linear pattern to LED segments of different lengths
+- Define the position of LED strip segments in space and map 3D patterns to them
+- Have multiple pattern mapping configurations and cycle through them
+- Have multiple different pattern mapping configurations running at the same time
+
 ## Demonstration
 The below video demonstrates the same simple moving, colour changing pulse pattern being mapped in 3 different ways to my Infinity Cube project. 
 
