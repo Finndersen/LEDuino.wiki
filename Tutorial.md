@@ -106,7 +106,6 @@ void loop() {
 
 That's it! Here's a video of this simple example applied to my Infinity Cube (Segment lengths were adjusted to LED length of cube edges):
 
-[![Infinity Cube Tutorial Demonstration](https://img.youtube.com/vi/GYYlkH3seyU/0.jpg)](https://www.youtube.com/watch?v=GYYlkH3seyU "Infinity Cube Tutorial Demonstration")
 [![Infinity Cube Tutorial Demonstration](https://i.imgur.com/fbIn7V3.gif)](https://www.youtube.com/watch?v=GYYlkH3seyU "Infinity Cube Tutorial Demonstration")
 
 This tutorial covers the basics, but there are more cool features to explore like Spatial Patterns and Multiple Pattern Mappings. 
