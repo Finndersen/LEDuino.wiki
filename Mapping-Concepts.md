@@ -26,13 +26,13 @@ If you want to use SpatialPatterns, it's up to you to define a coordinate system
 
 ![](https://i.imgur.com/Ve64Nai.png)
 
-Note this project is 2-dimensional so only X and Y coordinates need to be considered. The below coordinates are not exact but a rough approximation.
+Note this example is 2-dimensional so only X and Y coordinates need to be considered. The same logic applies for a 3-dimensional project. The below coordinates are not exact but a rough approximation.
 * Segment 1 (LEDs 0-7) goes from [10,-5] to [10, 5]
 * Segment 2 (LEDs 8-21) goes from [8, 7] to [-8, 7]
 * Segment 3 (LEDs 22-29) goes from [-10, 5] to [-10, -5]
 * Segment 4 (LEDs 30-43) goes from [-8, -7] to [8, -7]
 
-Using `StripSegments` defined in the tutorial, the `SpatialStripSegments` would be defined like:
+`SpatialStripSegment` is initialised with a `StripSegment` instance along with its start and end position in the coordinate system. Using the `StripSegments` defined in the tutorial, the `SpatialStripSegments` would be defined like:
 
 ```
 SpatialStripSegment spatial_segment1(segment_1, Point(10, -5), Point(10, 5));
@@ -46,8 +46,8 @@ The spatial coordinates of all the other LEDs on the strips will automatically b
 ## Mapping and Scaling
 
 As described in [Reference](https://github.com/Finndersen/LEDController/wiki/Reference), `SpatialPattern` has a `resolution` parameter which specifies the scale of the 3D cube the pattern operates in (defaults to 100 which means a 200x200x200 cube centered around the origin). The `SpatialPatternMapping` handles the mapping of this pattern space to the project coordinate system defined above. This allows the spatial pattern to be stretched and positioned as desired. This is done using two parameters:
-- scale_factors: Scaling vector to apply to a pattern bounds to scale it onto the project space. Each component represents the scale factor in that dimension. If not specified, is automatically calculated to scale the pattern bounds to be exactly the same size as the project space.
-- offset: Translation vector to move the pattern bounds after scaling. If not specified, is automatically calculated to move the pattern area so that its centre and that of the project space is aligned. 
+- scale_factors: Scaling vector to apply to a pattern bounds to scale it onto the project space. Each component represents the scale factor in that dimension. If not specified, is automatically calculated to scale the pattern bounds to align with the project space.
+- offset: Translation vector to move the pattern bounds before scaling. If not specified, is automatically calculated to move the pattern area so that its centre and that of the project space is aligned. 
 
 For the above 2D example, the project space bounds are (-10, -7) and (10, 7) which corresponds to a 20x14 rectangle. In order to map a 200x200 2D spatial pattern onto this space, the transformation components would be automatically calculated as:
 - scale_factors: Calculate factors to scale the 200x200 square to the 20x14 rectangle: `(20/200, 14/200) = (0.1, 0.07)`
