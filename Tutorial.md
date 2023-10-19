@@ -7,9 +7,10 @@ You might want to define a collection of animation patterns which are each mappe
 
 ### 1. Define Segments
 The first step is to define each segment (corresponding to each edge of the rectangle) in terms of their position on the LED strip. This is done by creating instances of `StripSegment` and specifying the segment start position, number of LEDS in the segment and total number of LEDs on the strip (see [StripSegment reference](https://github.com/Finndersen/LEDController/wiki/Reference#strip-segments) for more details). The segments are numbered 1 to 4, starting with the vertical one on the right and going counter-clockwise. 
-```
+
+```cpp
 #include <FastLED.h>
-#include <LEDPatternMapper.h>
+#include <LEDuino.h>
     
 #define VERTICAL_SEGMENT_LEN 8      // Number of LEDS on vertical segments
 #define HORIZONTAL_SEGMENT_LEN 14   // Number of LEDS on horizontal segments
