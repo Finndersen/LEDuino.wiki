@@ -34,7 +34,7 @@ Note this example is 2-dimensional so only X and Y coordinates need to be consid
 
 `SpatialStripSegment` is initialised with a `StripSegment` instance along with its start and end position in the coordinate system. Using the `StripSegments` defined in the tutorial, the `SpatialStripSegments` would be defined like:
 
-```
+```cpp
 SpatialStripSegment spatial_segment1(segment_1, Point(10, -5), Point(10, 5));
 SpatialStripSegment spatial_segment2(segment_2, Point(8, 7), Point(-8, 7));
 SpatialStripSegment spatial_segment3(segment_3, Point(-10, 5), Point(-10, -5));
