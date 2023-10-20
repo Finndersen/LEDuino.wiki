@@ -38,3 +38,14 @@ Pattern classes also need to implement the `getPixelValue()` method, which calcu
 Patterns can be defined without any knowledge of a project's LED strip configuration (how many segments and how many LEDs per segment). They operate in their own virtual pattern space with a configurable resolution, which for a `LinearPattern` is the length of the 1D axis, and for a `SpatialPattern` it is a maximum distance in each coordinate direction (forming a bounding box around the origin). This virtual space is then dynamically mapped to the actual project's LED strip configuration by an appropriate PatternMapper.
 
 Using a `LinearPattern` resolution higher than the the number of LEDS on the segment it will be mapped to allows a smoother appearance for motion-based patterns. See [Mapping Concepts](https://github.com/Finndersen/LEDuino/wiki/Mapping-Concepts) for more details.
+
+# Pattern Mappers
+Pattern Mappers handle mapping a virtual pattern space to actual LED strip segments. See [Mapping Concepts](https://github.com/Finndersen/LEDuino/wiki/Mapping-Concepts) for more details.
+
+A `LinearPatternMapper` is used to map a LinearPattern to a number of `StripSegments` (which can be different lengths). It is initialised with:
+* A `LinearPattern` object
+* An array of `StripSegment`s and the length of the array
+* The desired delay between pattern frames (in ms)
+* A name for the pattern mapping configuration (can be used to identify the configuration if you want to add some kind of control interface to your project)
+* Duration
+
