@@ -122,5 +122,5 @@ That's it! Here's a video of this simple example applied to my Infinity Cube (Se
 [![Infinity Cube Tutorial Demonstration](https://i.imgur.com/fbIn7V3.gif)](https://www.youtube.com/watch?v=GYYlkH3seyU "Click for full video")
 
 This tutorial covers a basic linear pattern example, but there are more cool features to explore like Spatial Patterns and Multiple Pattern Mappings. 
-Check out the [Reference](https://github.com/Finndersen/LEDController/wiki/Reference) page for more in-depth details and also some more [Examples](https://github.com/Finndersen/LEDController/wiki/Examples).
+Check out the [Reference](https://github.com/Finndersen/LEDController/wiki/Reference) page for more in-depth details and also some more [Examples](https://github.com/Finndersen/LEDuino/tree/master/examples).
 
