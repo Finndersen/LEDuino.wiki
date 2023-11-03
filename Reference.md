@@ -5,6 +5,10 @@ This framework consists of a collection of components which can be combined to d
 * **Pattern Mappers** - Maps a Pattern to Strip Segments. There are different types for handling mapping of the different Pattern types to the different Strip Segment types, as well as combining multiple mappings at once.
 * **Controller** - Manages a collection of PatternMappings and handles animation execution and updating LEDs.
 
+## Component Diagram
+![LEDuino_light](https://github.com/Finndersen/LEDuino/assets/17341337/c16f71e2-590d-46f1-83a8-dd40f26cd658)
+
+
 
 # Strip Segments
 
@@ -24,28 +28,67 @@ StripSegments used in the same Pattern Mapping ideally should not overlap (each 
 `SpatialStripSegment` is used to provide 3D spatial positioning information to a `StripSegment`, for use with `SpatialPatternMapping` or `LinearToSpatialPatternMapping`. 
 It can initialised with a StripSegment and either:
 * An array of `Point`s (x,y,z coordinates) which define the positions of each LED in a coordinate system
-* A pre-allocated `Point` array and start_pos and end_pos Points which will be used to automatically calculate the positions of all the LEDs in the segment (assuming the segment is straight and LEDs are evenly spaced)
+* start_pos and end_pos Points which will be used to automatically calculate the positions of all the LEDs in the segment (assuming the segment is straight and LEDs are evenly spaced)
 
 `SpatialStripSegment` has a `getSpatialPosition()` method to return the Point position of a segment LED.
 
 # Patterns
-Patterns are implemented as classes which can be initialized with custom parameters to alter their behaviour. Their logic is implemented in the `frameAction()` method which is called at the start of every new frame, and should update the state of the pattern. How this state is stored depends on implementation of the pattern; it could be a simple as a single variable which stores a position, or a full array of CRGB colour values (`LinearStatePattern` helps with this). 
-
-Pattern classes also need to implement the `getPixelValue()` method, which calculates and returns a CRGB value for the pixel at the given location based on the current pattern state. For `LinearStatePattern`, it simply returns the existing value in the CRGB array. 
-
-`LinearPattern`s define logic in terms of position along a 1-dimensional axis (analogous to an LED strip). `SpatialPattern`s define logic in terms of position in a 2D or 3D coordinate system. 
+Patterns are implemented as classes which can be initialized with custom parameters to alter their behaviour. Their logic is implemented in the `frameAction()` method which is called at the start of every new frame, and should update the state of the pattern. How this state is stored depends on implementation of the pattern.
 
 Patterns can be defined without any knowledge of a project's LED strip configuration (how many segments and how many LEDs per segment). They operate in their own virtual pattern space with a configurable resolution, which for a `LinearPattern` is the length of the 1D axis, and for a `SpatialPattern` it is a maximum distance in each coordinate direction (forming a bounding box around the origin). This virtual space is then dynamically mapped to the actual project's LED strip configuration by an appropriate PatternMapper.
 
-Using a `LinearPattern` resolution higher than the the number of LEDS on the segment it will be mapped to allows a smoother appearance for motion-based patterns. See [Mapping Concepts](https://github.com/Finndersen/LEDuino/wiki/Mapping-Concepts) for more details.
+## Linear Patterns
+Linear patterns define their logic in terms of a 1-dimensional sequence of pixels. A pixel array is provided to the patterns `frameAction()` method, which needs to populate it with the desired output state for that frame. A linear pattern has a concept of a 'resolution', which is the length of the pixel array, and does not need to be the same as the number of physical LEDS on each `StripSegment`. The pixel array contains 'virtual pixels' which will then be mapped to the actual strip segment LEDs using interpolation. Having the pattern resolution several times higher than the number of LEDS on a strip segment allows for smooth appearance for motion-based patterns. However, some patterns will not benefit from higher resolution and so the segment length can be used for a 1-1 mapping from pixel to LED. See [Mapping Concepts](https://github.com/Finndersen/LEDuino/wiki/Mapping-Concepts) for more details.
+
+## Spatial Patterns
+
+`SpatialPattern`s define logic in terms of position in a 2D or 3D coordinate system. They also operate in their own virtual pattern space with a resolution/dimensions that may be different from the actual project coordinate system. 
+
+`SpatialPattern`s must implement `frameAction()` to update the pattern state each frame, and also `getPixelValue()` to get the colour value for a pixel at a particular spatial location.
+
+# Colour Pickers
+Provides an interface for patterns to choose colours to use, with a `getColor(hue, brightness, saturation)` method.
+There are 3 sublcasses which enable using the different types of FastLED color palettes to choose color:
+* `RGBPalettePicker` - Allows using a `CRGBPalette16` FastLED palette (stored in RAM)
+* `ProgmemRGBPalettePicker` - Allows using a `TProgmemPalette16` FastLED palette (stored in Flash)
+* `GradientPalettePicker` - Allows using a FastLED gradient palette created using `DEFINE_GRADIENT_PALETTE` macro. 
+
+It is possible to create your own custom ColorPicker subclasses that can choose color using any kind of logic you like (for example in response to music/audio). 
 
 # Pattern Mappers
 Pattern Mappers handle mapping a virtual pattern space to actual LED strip segments. See [Mapping Concepts](https://github.com/Finndersen/LEDuino/wiki/Mapping-Concepts) for more details.
 
+## Linear Pattern Mapper
 A `LinearPatternMapper` is used to map a LinearPattern to a number of `StripSegments` (which can be different lengths). It is initialised with:
-* A `LinearPattern` object
-* An array of `StripSegment`s and the length of the array
-* The desired delay between pattern frames (in ms)
-* A name for the pattern mapping configuration (can be used to identify the configuration if you want to add some kind of control interface to your project)
-* Duration
+* A `LinearPattern` instance
+* Pixel array used by pattern to store its output pixel data for each frame
+* Length of pixel array (pattern resolution)
+* Array of `StripSegment`s to map pattern to
+* Length of `StripSegment` array
+
+For very frame, the mapper calls the pattern's `frameAction()` and provides the pixel_data array which will be populated with CRGB values. Then, the mapper applies the pixel_data array to all of the configured `StripSegment`s, using interpolation if necessary.
+
+## Spatial Pattern Mapper
+
+Handles the mapping of a `SpatialPattern` to set of segments with spatial positioning.
+The SpatialPattern has its own coordinate system (bounds of +/- resolution on each axis), and there is also the physical project coordinate system (the spatial positions of LEDS as defined in SpatialStripSegments).
+The 'scale' and 'offset' vectors are used to map the pattern coordinate system to project space.
+If not specified, scale is calculated automatically based on bounds of SpatialStripSegment, and offset is equal to project centroid
+
+## Linear to Spatial Pattern Mapper
+
+Allows for mapping a linear pattern to a vector (linear path/direction) in 3D space.
+The pattern pixel applied to each LED is determined by the LED's distance from the perpendicular plane at the start of the vector path. By default, the linear pattern path will start on the edge of the projects bounds and move through it in the direction of the vector and end at the bounds on the other side.
+
+The start position and length of the path can be adjusted using the offset and scale parameters.
+Since the pattern pixel for an LED is determine by its distance from the start position, be default the effect will be mirrored about the start of the vector path. If start position is outside the bounds of the LEDs, then this will not make any difference. Otherwise, this can be disabled by setting mirrored=false (with an extra performance cost)
+
+## Multiple Pattern Mapping
+Allows for multiple pattern mappings to be applied at the same time. Can have multiple LinearPatternMapper or SpatialPatternMappings running concurrently on different parts of the same strip of LEDS.
+
+# Mapping Runner
+Used to manage the duration and frame rate of a PatternMapper configuration. Can also be assigned an optional name for identification.
+
+# LEDuino Controller
+Manages a collection of Mapping configurations (`MappingRunner`s). Handles frame updates, updating the LED state and cycling through mappings based on their duration.
 
