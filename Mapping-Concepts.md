@@ -1,9 +1,9 @@
 This section is for some more in-depth explanation of the concepts of linear pattern interpolation, and spatial pattern coordinate system mapping.
 
 # Linear Pattern Mapping
-A `LinearPattern` is defined with a `resolution` parameter which corresponds to the length of the 1-dimensional axis that the pattern logic applies to, and can be different to the length of the `StripSegments` the pattern is to be mapped to. Think of the `resolution` as the number of 'virtual pixels' that the pattern involves, and then the pattern will be mapped to the 'real pixels' on the LED strip segment using interpolation.
+The length of the pixel array that a `LinearPattern` applies its logic to gives it an effective "resolution", which can be different to the length of the `StripSegments` the pattern is to be mapped to. 
 
-Using a `resolution` higher than the number of LEDs in a strip segment allows for smoother pattern animations. For example, consider a simple pattern of a pulse of light moving along a 1-dimensional axis. The pattern logic will need to keep track of the position of the light pulse, and increment it on every new frame. If the resolution of the pulse position was limited to the number of LEDs on a segment, then the animation won't look like a smooth movement but a jerky jumping from one LED to the next with nothing in-between. Additionally, if the segment was only 20 LEDs long, and you wanted your pattern to run at 50FPS, the pulse would travel the entire length of the segment in 0.4 seconds, which is probably much faster than you would like.
+Using more virtual pixels than the number of LEDs in a strip segment allows for smoother pattern animations. For example, consider a simple pattern of a pulse of light moving along a 1-dimensional axis. The pattern logic will need to keep track of the position of the light pulse, and increment it on every new frame. If the resolution of the pulse position was limited to the number of LEDs on a segment, then the animation won't look like a smooth movement but a jerky jumping from one LED to the next with nothing in-between. Additionally, if the segment was only 20 LEDs long, and you wanted your pattern to run at 50FPS, the pulse would travel the entire length of the segment in 0.4 seconds, which is probably much faster than you would like.
 
 Assume the pattern is a simple pulse of length 4 moving along a linear axis with 11 virtual pixels (pattern resolution). This pattern needs to be mapped to an LED strip segment which only has 5 LEDs. The below diagram shows the pulse as filled in pixels on the virtual pattern axis, and what the corresponding LEDs should display to best represent the pulse.
 
@@ -15,7 +15,13 @@ The LED values will be calculated as following (assuming a filled pattern pixel 
 * LED #3: Calculated as the average of 3/5ths of the 5th pixel, the entire 6th pixel, and 3/5ths of the 7th pixel: `((3/5)*100 + 1*100 + (3/5)*0) / (3/5 + 1 + 3/5) = 72.72`
 * LED #4-5: Calculation follows same pattern, both will have value of 0
 
-This interpolation functionality allows for flexible mapping of patterns to LED strips and will cause the animation to appear smoother. There is a tradeoff between animation smoothness obtained from higher `resolution` values, and increased CPU and memory utilization. For 'discrete' style patterns or those that do not involve movement, you may want to keep `resolution` to a minimum (equal to the length of largest `StripSegment` in use).
+This interpolation functionality allows for flexible mapping of patterns to LED strips and will cause the animation to appear smoother. There is a tradeoff between animation smoothness obtained from higher `resolution` values, and increased CPU and memory utilization. The interpolation algorithm is faster when the number of virtual pixels is an integer multiple of segment length.
+
+Some patterns will not benefit from having a higher "resolution" than the number of physical LEDs in a segment, such as:
+* 'discrete' style patterns
+* those that do not involve movement
+* Those that use trigonometry functions to generate wave-style effects (they are already "smooth")
+In these cases, it's best to have the number of pixels equal to strip segment length for a 1-to-1 mapping.
 
 # Spatial Pattern Mapping
 Spatial Pattern Mappings follow a similar analogy as Linear Patterns, in that there is a 'virtual' 3D space in which a `SpatialPattern` is defined, and a different 'real' 3D coordinate system in which the physical project's LED strip segments exists.
@@ -58,4 +64,7 @@ These are the transformation parameters that would be automatically calculated i
 
 
 # Linear to Spatial Pattern Mapping
+A linear pattern can be projected along a vector direction in a spatial LED configuration. The pattern pixel applied to each LED is determined by the LED's distance from the perpendicular plane at the start of the vector path.
+By default, the linear pattern path will start on the edge of the projects bounds and move through it in the direction of the vector and end at the bounds on the other side. The start position and length of the path can be adjusted using the offset and scale parameters.
 
+Since the pattern pixel for an LED is determine by its distance from the start position, be default the effect will be mirrored about the start of the vector path. If start position is outside the bounds of the LEDs, then this will not make any difference. Otherwise, this can be disabled by setting mirrored=false (with an extra performance cost)
