@@ -2,7 +2,7 @@
 This framework consists of a collection of components which can be combined to define flexible pattern logic for your LED project. The main components are:
 * **Strip Segments** - Used to define a range of LEDS on a strip as a segment which a `LinearPattern `can be applied to. `SpatialStripSegment` and adds information about where that segment is positioned in 3D space (Used with `SpatialPattern`).
 * **Patterns** - Defines logic of an animation pattern, in either one dimension (`LinearPattern`) or 3 dimensions (`SpatialPattern`). 
-* **Pattern Mappings** - Maps a Pattern to Strip Segments. There are different types for handling mapping of the different Pattern types to the different Strip Segment types, as well as combining multiple mappings at once.
+* **Pattern Mappers** - Maps a Pattern to Strip Segments. There are different types for handling mapping of the different Pattern types to the different Strip Segment types, as well as combining multiple mappings at once.
 * **Controller** - Manages a collection of PatternMappings and handles animation execution and updating LEDs.
 
 
