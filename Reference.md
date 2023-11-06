@@ -69,11 +69,11 @@ Pattern Mappers handle mapping a virtual pattern space to actual LED strip segme
 
 ## Linear Pattern Mapper
 A `LinearPatternMapper` is used to map a LinearPattern to a number of `StripSegments` (which can be different lengths). It is initialised with:
-* A `LinearPattern` instance
-* Pixel array used by pattern to store its output pixel data for each frame
-* Length of pixel array (pattern resolution)
-* Array of `StripSegment`s to map pattern to
-* Length of `StripSegment` array
+* `pattern` - A `LinearPattern` instance
+* `pixel_data` - Pixel array used by pattern to store its output pixel data for each frame
+* `num_pixels` - Length of pixel array (pattern resolution)
+* `strip_segments[]` - Array of `StripSegment`s to map pattern to
+* `num_segments` - Length of `StripSegment` array
 
 For very frame, the mapper calls the pattern's `frameAction()` and provides the `pixel_data` array which will be populated with CRGB values. Then, the mapper applies the `pixel_data` array to all of the configured `StripSegment`s, using interpolation if necessary.
 
