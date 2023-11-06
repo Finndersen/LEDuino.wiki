@@ -6,8 +6,8 @@ This framework consists of a collection of components which can be combined to d
 * **Controller** - Manages a collection of PatternMappings and handles animation execution and updating LEDs.
 
 ## Component Diagram
+This diagram shows a hierarchical overview of LEDuino's components which will be composed in a declarative way to define the configuration of your project.
 ![LEDuino_light](https://github.com/Finndersen/LEDuino/assets/17341337/c16f71e2-590d-46f1-83a8-dd40f26cd658)
-
 
 
 # Strip Segments
