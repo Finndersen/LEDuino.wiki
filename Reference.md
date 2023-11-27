@@ -109,7 +109,7 @@ Since the pattern pixel for an LED is determine by its distance from the start p
 Allows for multiple pattern mappings to be applied at the same time. Can have multiple LinearPatternMapper or SpatialPatternMappings running concurrently on different parts of the same strip of LEDS.
 
 # Mapping Runner
-Used to manage the duration and frame rate of a PatternMapper configuration. Can also be assigned an optional name for identification.
+Used to wrap and manage the duration (default 10 seconds) and frame rate (default 20ms) of a PatternMapper configuration. The global constants `LEDUINO_DEFAULT_DURATION` and `LEDUINO_DEFAULT_FRAME_DELAY` can be defined before importing LEDuino to override these defaults. Can also be assigned an optional name for identification.
 
 # LEDuino Controller
 Manages a collection of Mapping configurations (`MappingRunner`s). Handles frame updates, updating the LED state and cycling through mappings based on their duration. Can also manually switch to a desired pattern mapping by calling the `setPatternMapping()` method.
