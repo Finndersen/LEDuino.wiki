@@ -112,5 +112,5 @@ Allows for multiple pattern mappings to be applied at the same time. Can have mu
 Used to manage the duration and frame rate of a PatternMapper configuration. Can also be assigned an optional name for identification.
 
 # LEDuino Controller
-Manages a collection of Mapping configurations (`MappingRunner`s). Handles frame updates, updating the LED state and cycling through mappings based on their duration.
+Manages a collection of Mapping configurations (`MappingRunner`s). Handles frame updates, updating the LED state and cycling through mappings based on their duration. Can also manually switch to a desired pattern mapping by calling the `setPatternMapping()` method.
 
